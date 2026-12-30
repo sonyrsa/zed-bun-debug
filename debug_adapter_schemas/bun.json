@@ -1,0 +1,55 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Bun Debug Adapter Configuration",
+  "type": "object",
+  "properties": {
+    "request": {
+      "type": "string",
+      "enum": ["launch", "attach"],
+      "description": "Launch a new Bun process or attach to a running Bun inspector."
+    },
+    "program": {
+      "type": "string",
+      "description": "Path to the entry file to debug."
+    },
+    "cwd": {
+      "type": "string",
+      "description": "Working directory for the Bun process."
+    },
+    "runtime": {
+      "type": "string",
+      "default": "bun",
+      "description": "Bun executable path or name."
+    },
+    "runtimeArgs": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Additional arguments passed to Bun."
+    },
+    "args": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Arguments passed to the program."
+    },
+    "env": {
+      "type": "object",
+      "additionalProperties": { "type": "string" },
+      "description": "Environment variables for the debuggee."
+    },
+    "watchMode": {
+      "oneOf": [
+        { "type": "boolean" },
+        { "type": "string", "enum": ["hot", "watch"] }
+      ]
+    },
+    "stopOnEntry": {
+      "type": "boolean",
+      "default": false
+    },
+    "url": {
+      "type": "string",
+      "description": "WebSocket inspector URL to attach to (e.g. ws://localhost:6499/)."
+    }
+  },
+  "required": ["request"]
+}
