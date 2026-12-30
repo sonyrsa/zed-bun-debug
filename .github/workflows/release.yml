@@ -21,8 +21,9 @@ jobs:
       - name: Build bun-dap-shim
         run: |
           git config --global url."https://github.com/".insteadOf "git@github.com:"
-          git clone --recursive https://github.com/jakcharvat/bun-dap-shim.git /tmp/bun-dap-shim
+          git clone --recursive --depth 1 --branch v0.1.1 --shallow-submodules https://github.com/jakcharvat/bun-dap-shim.git /tmp/bun-dap-shim
           cd /tmp/bun-dap-shim
+          test "$(git rev-parse HEAD)" = "edfad955cd86d8f60365710072f8ef5703a7f54d"
           bun install
           bun run build
           cp dist/bun-dap-shim.js "${GITHUB_WORKSPACE}/bun-dap-shim.js"
