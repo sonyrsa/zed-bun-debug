@@ -20,6 +20,7 @@ jobs:
 
       - name: Build bun-dap-shim
         run: |
+          git config --global url."https://github.com/".insteadOf "git@github.com:"
           git clone --recursive https://github.com/jakcharvat/bun-dap-shim.git /tmp/bun-dap-shim
           cd /tmp/bun-dap-shim
           bun install
