@@ -84,7 +84,21 @@ impl zed::Extension for BunDebugExtension {
     ) -> Result<DebugAdapterBinary> {
         let shim_path = match user_provided_debug_adapter_path {
             Some(path) => path,
-            None => self.ensure_shim_path()?,
+            None => {
+                let rel_path = self.ensure_shim_path()?;
+                // WASI fs uses paths relative to the extension work dir, while the host spawns node outside it.
+                let mut abs_path = std::env::current_dir()
+                    .map_err(|e| format!("Failed to get extension working directory: {e}"))?
+                    .join(&rel_path)
+                    .to_string_lossy()
+                    .to_string();
+                if matches!(zed::current_platform().0, zed::Os::Windows) {
+                    if let Some(stripped) = abs_path.strip_prefix('/') {
+                        abs_path = stripped.to_string();
+                    }
+                }
+                abs_path
+            }
         };
 
         let node_bin = zed::node_binary_path()?;
