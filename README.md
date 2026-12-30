@@ -111,21 +111,6 @@ To bypass the GitHub Release download and use your own build of `bun-dap-shim`, 
 - **Check Zed logs:** open `~/Library/Logs/Zed/Zed.log` (macOS) or `~/.local/share/zed/logs/Zed.log` (Linux) and look for `bun-debug` / `dap` entries.
 - **Release asset missing error:** ensure at least one `v*` GitHub Release exists with `bun-dap-shim.js` attached.
 
-## Releasing (Maintainers)
-
-Push a version tag to trigger `.github/workflows/release.yml`, which builds `bun-dap-shim.js` and publishes it to GitHub Releases:
-
-```bash
-git tag v0.1.0
-git push origin v0.1.0
-```
-
-### Submitting to Zed's Official Extension Registry
-1. Confirm `v0.1.0` release has `bun-dap-shim.js` attached.
-2. Fork [`zed-industries/extensions`](https://github.com/zed-industries/extensions).
-3. Add this repo as a submodule under `extensions/bun-debug` and register it in `extensions.toml`.
-4. Open a pull request following their [publishing guide](https://zed.dev/docs/extensions/developing-extensions#publishing-your-extension).
-
 ## Credits
 
 - [`jakcharvat/bun-dap-shim`](https://github.com/jakcharvat/bun-dap-shim) — stdio DAP shim wrapping Bun's `bun-debug-adapter-protocol`.
